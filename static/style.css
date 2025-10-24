@@ -1,0 +1,335 @@
+/* --- 1. Root Variables (Clean White Theme) --- */
+:root {
+    /* Background & Surfaces */
+    --bg-color: #f8f9fa; /* Light background */
+    --card-bg: #ffffff; /* Pure white card background */
+    --card-elevated: #f3f4f6; /* Slightly off-white for contrast */
+
+    /* Typography */
+    --text-color: #212529; /* Dark text */
+    --text-muted: #6c757d; /* Muted gray text */
+
+    /* Borders & Effects */
+    --border-color: #e2e8f0; /* Light gray border */
+    --glow-color: rgba(0, 123, 255, 0.6); /* Blue accent for focus/hover */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.12);
+
+    /* Accent Colors */
+    --primary-color: #007bff; /* Standard Blue */
+    --primary-hover: #0056b3; /* Darker blue */
+    --primary-text: #ffffff;
+    --success-color: #28a745; /* Green */
+    --danger-color: #dc3545; /* Red */
+
+    /* For focus ring */
+    --primary-rgb: 0, 123, 255;
+
+    /* NEW: Summary Box Specific Colors */
+    --total-bg: #e0e7ff; /* Light blue/purple */
+    --total-text: #4338ca; /* Darker blue/purple */
+
+    --working-bg: #dcfce7; /* Light green */
+    --working-text: #16a34a; /* Darker green */
+
+    --errors-bg: #fef9c3; /* Light yellow */
+    --errors-text: #d97706; /* Darker yellow/orange */
+
+    --broken-bg: #fee2e2; /* Light red */
+    --broken-text: #dc2626; /* Darker red */
+}
+
+/* --- 2. General Styles (Clean Background) --- */
+body {
+    background-color: var(--bg-color); /* Use flat light background */
+    background-image: none; 
+    background-attachment: fixed;
+    color: var(--text-color);
+    font-family: "Inter", sans-serif;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Remove Starry background effect */
+body::before {
+    content: none;
+}
+
+.app-container {
+    max-width: 1200px;
+}
+
+/* Left alignment is now default (no text-center class) */
+.hero-text h1 {
+    font-weight: 700;
+    font-size: 3rem;
+    color: var(--text-color);
+}
+
+.hero-text .lead {
+    font-weight: 300;
+    font-size: 1.25rem;
+    color: var(--text-muted);
+}
+
+.navbar {
+    background: var(--card-bg); /* White Navbar */
+    backdrop-filter: none;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    border-radius: 0; /* Square corners */
+}
+
+.navbar-brand {
+    color: var(--primary-color); /* Blue brand color */
+    font-weight: 600;
+    text-shadow: none;
+}
+
+/* --- 3. Bento Grid (Single column) --- */
+.bento-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.bento-cell {
+    background: var(--card-bg);
+    border-radius: 0.75rem;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+.bento-cell::before, .bento-cell:hover {
+    content: none; 
+    transform: none; 
+    box-shadow: var(--shadow);
+}
+.cell-action { display: none; }
+
+/* --- 4. Form & Button Styles --- */
+.form-label {
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.form-control,
+.form-control:focus {
+    background: var(--card-elevated);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(var(--primary-rgb), 0.25);
+    border-color: var(--primary-color);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    border: 0;
+    color: var(--primary-text);
+    box-shadow: 0 4px 10px rgba(var(--primary-rgb), 0.2);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--primary-hover);
+    box-shadow: 0 4px 10px rgba(var(--primary-rgb), 0.3);
+}
+
+/* --- NEW: Summary Boxes Styling --- */
+.summary-boxes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid */
+    gap: 1rem;
+    padding: 1rem 0;
+    justify-content: center; /* Center boxes if not filling row */
+}
+
+.summary-box {
+    background: var(--card-bg);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 120px;
+    transition: all 0.2s ease-in-out;
+    border: 1px solid var(--border-color); /* Default border */
+}
+
+.summary-box:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.summary-box .summary-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.summary-box h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0;
+    line-height: 1;
+}
+
+/* Specific colors for each summary box */
+.summary-box.total-sites {
+    background-color: var(--total-bg);
+    border-color: var(--total-text);
+}
+.summary-box.total-sites .summary-label,
+.summary-box.total-sites h3 {
+    color: var(--total-text);
+}
+
+.summary-box.working-sites {
+    background-color: var(--working-bg);
+    border-color: var(--working-text);
+}
+.summary-box.working-sites .summary-label,
+.summary-box.working-sites h3 {
+    color: var(--working-text);
+}
+
+.summary-box.errors-sites {
+    background-color: var(--errors-bg);
+    border-color: var(--errors-text);
+}
+.summary-box.errors-sites .summary-label,
+.summary-box.errors-sites h3 {
+    color: var(--errors-text);
+}
+
+.summary-box.broken-sites {
+    background-color: var(--broken-bg);
+    border-color: var(--broken-text);
+}
+.summary-box.broken-sites .summary-label,
+.summary-box.broken-sites h3 {
+    color: var(--broken-text);
+}
+
+
+/* --- 5. Progress & Results Styles --- */
+#progress-container {
+    padding: 2rem;
+    background: var(--card-bg);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    text-align: center; /* Keep progress center-aligned */
+}
+
+.spinner-border {
+    color: var(--primary-color);
+}
+
+#progress-text {
+    color: var(--text-color);
+}
+
+.results-wrapper {
+    background: var(--card-bg);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.results-wrapper .table-responsive {
+    max-height: 500px;
+}
+
+.results-wrapper td,
+.results-wrapper th {
+    white-space: normal;
+    word-break: break-word;
+    padding: 12px 16px; 
+    vertical-align: middle; 
+}
+
+/* Column widths for 4 columns */
+.results-wrapper .table th:nth-child(1),
+.results-wrapper .table td:nth-child(1) {
+    width: 35%; /* URL column */
+    min-width: 200px;
+    white-space: normal;
+    word-break: break-all;
+}
+
+.results-wrapper .table th:nth-child(2),
+.results-wrapper .table td:nth-child(2) {
+    width: 20%; /* Status column */
+    min-width: 120px;
+    text-align: center;
+}
+
+.results-wrapper .table th:nth-child(3),
+.results-wrapper .table td:nth-child(3) {
+    width: 20%; /* Time Taken column */
+    min-width: 100px;
+    text-align: center;
+}
+
+.results-wrapper .table th:nth-child(4),
+.results-wrapper .table td:nth-child(4) {
+    width: 25%; /* Domain Info column */
+    min-width: 200px;
+    white-space: normal;
+}
+
+/* Table Styles */
+.table {
+    color: var(--text-color); 
+    border-color: var(--border-color);
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--card-elevated); 
+    color: var(--text-color);
+    border-bottom: 2px solid var(--border-color);
+    text-transform: uppercase;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: var(--card-elevated); 
+    color: var(--text-color);
+}
+
+.badge {
+    background: var(--primary-color);
+    color: var(--primary-text);
+}
+.text-success-emphasis { color: var(--success-color) !important; }
+.text-danger-emphasis { color: var(--danger-color) !important; }
+.bg-success-subtle { background-color: rgba(40, 167, 69, 0.1) !important; }
+.bg-danger-subtle { background-color: rgba(220, 53, 69, 0.1) !important; }
+
+/* Alert styles */
+.alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    box-shadow: none;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+}
